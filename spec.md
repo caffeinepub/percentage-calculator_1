@@ -1,23 +1,29 @@
-# Text Analyzer
+# Text Analyzer (Urdu)
 
 ## Current State
-Project currently hosts Humanize.ai (Version 6).
+A Text Analyzer app (English) is deployed that counts words, sentences, paragraphs, characters (with/without spaces), average word length, and estimates reading time.
 
 ## Requested Changes (Diff)
 
 ### Add
-- Text Analyzer tool: real-time word, sentence, paragraph, character, chars-no-spaces, and avg word length counters
-- Estimated reading time display (shown when word count > 0)
-- Responsive stat cards grid
+- Full RTL (right-to-left) layout for Urdu language
+- Urdu font support: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu'
+- Urdu UI labels: الفاظ, جملے, پیرا گراف, حروف, اوسط الفاظ کی لمبائی
+- Urdu sentence detection using Urdu punctuation (۔؟!)
+- Urdu word counting using Unicode range \u0600-\u06FF
+- Reading time at 150 words/min (Urdu reading speed)
+- lang="ur" dir="rtl" on html element
 
 ### Modify
-- Replace current app with the Text Analyzer
+- Replace all English UI text with Urdu
+- textarea direction set to rtl, larger font size (1.2rem) for Urdu script
+- characterCount bug fix: both characterCount and characterNoSpaces were assigned to characterNoSpacesEl; fix to show characterCount separately
 
 ### Remove
-- Humanize.ai frontend
+- English labels and English-only word splitting logic
 
 ## Implementation Plan
-1. Build Text Analyzer React component with textarea and 6 stat cards
-2. All analysis runs client-side on every input/paste event
-3. Reading time banner shown conditionally
-4. Clean, accessible UI matching the provided design (white card, dark header, blue accent)
+1. Build Urdu RTL Text Analyzer as a React component
+2. Apply RTL styles, Urdu font loading via Google Fonts or system fonts
+3. Implement Urdu-specific text analysis logic
+4. Fix the characterCount display bug from original HTML

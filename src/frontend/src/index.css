@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@400;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -6,47 +6,46 @@
 
 @layer base {
   :root {
-    /* Text Analyzer — clean light mode, blue-accented */
-    --background: 210 40% 98%;
+    --background: 220 14% 96%;
     --foreground: 210 29% 24%;
-
     --card: 0 0% 100%;
     --card-foreground: 210 29% 24%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 210 29% 24%;
-
-    --primary: 211 100% 50%; /* bright blue #0088FF */
+    --primary: 204 70% 53%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 40% 94%;
-    --secondary-foreground: 210 29% 24%;
-
-    --muted: 210 40% 96%;
+    --secondary: 210 29% 24%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 14% 91%;
     --muted-foreground: 215 16% 47%;
-
-    --accent: 211 100% 50%;
-    --accent-foreground: 0 0% 100%;
-
+    --accent: 45 96% 85%;
+    --accent-foreground: 40 60% 35%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-
-    --success: 160 84% 39%;
-    --warning: 38 92% 50%;
-    --error: 0 72% 51%;
-
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 211 100% 50%;
-
+    --success: 145 63% 49%;
+    --success-foreground: 0 0% 100%;
+    --warning: 37 90% 51%;
+    --warning-foreground: 0 0% 100%;
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 204 70% 53%;
     --radius: 0.5rem;
   }
+}
 
+@layer base {
   * {
     @apply border-border;
   }
-
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground;
+    font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Arial,
+      sans-serif;
   }
+}
+
+.urdu-text {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", Arial, sans-serif;
+  direction: rtl;
+  line-height: 2;
 }

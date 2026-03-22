@@ -1,5 +1,3 @@
-import { Textarea } from "@/components/ui/textarea";
-import { AlignLeft, BookOpen, Clock } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useState } from "react";
 
@@ -9,40 +7,38 @@ interface TextStats {
   paragraphCount: number;
   characterCount: number;
   characterNoSpaces: number;
-  avgWordLength: number | string;
+  avgWordLength: string;
   readingTime: number;
 }
 
 function analyzeText(text: string): TextStats {
+  // Word count: Urdu Unicode sequences
   const words = text.trim()
-    ? text
-        .trim()
-        .replace(/\s+/g, " ")
-        .split(/\s/)
-        .filter((w) => w.length > 0)
+    ? (text.trim().match(/[^\s]+/g) || []).filter((w) => w.trim().length > 0)
     : [];
   const wordCount = words.length;
 
-  const sentenceRegex = /[.!?]+[\s\n]+|[\n\r]+/g;
+  // Sentence count: split on Urdu punctuation followed by whitespace/newline, or newlines
   const sentences = text
-    .split(sentenceRegex)
+    .split(/[۔؟!]+[\s\n]+|[\n\r]+/)
     .filter((s) => s.trim().length > 0);
   const sentenceCount = text.trim() ? sentences.length : 0;
 
+  // Paragraph count: double newlines
   const paragraphs = text.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
   const paragraphCount = paragraphs.length;
 
+  // Characters
   const characterCount = text.length;
   const characterNoSpaces = text.replace(/\s/g, "").length;
 
+  // Average word length
+  const totalWordLength = words.reduce((sum, word) => sum + word.length, 0);
   const avgWordLength =
-    wordCount > 0
-      ? (words.reduce((sum, word) => sum + word.length, 0) / wordCount).toFixed(
-          2,
-        )
-      : 0;
+    wordCount > 0 ? (totalWordLength / wordCount).toFixed(2) : "0";
 
-  const readingTime = Math.ceil(wordCount / 200);
+  // Reading time (150 wpm for Urdu)
+  const readingTime = Math.ceil(wordCount / 150);
 
   return {
     wordCount,
@@ -56,7 +52,7 @@ function analyzeText(text: string): TextStats {
 }
 
 interface StatCardProps {
-  value: number | string;
+  value: string | number;
   label: string;
   delay?: number;
 }
@@ -64,34 +60,32 @@ interface StatCardProps {
 function StatCard({ value, label, delay = 0 }: StatCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay }}
-      whileHover={{ y: -3, transition: { duration: 0.18 } }}
-      className="group relative bg-muted rounded-lg px-5 py-5 border-l-4 border-primary shadow-sm cursor-default"
-      data-ocid="analyzer.stat.card"
+      transition={{ duration: 0.4, delay }}
+      whileHover={{ y: -3, boxShadow: "0 8px 20px rgba(0,0,0,0.12)" }}
+      className="bg-card rounded-lg p-6 text-center border-r-4 border-primary shadow-card cursor-default select-none"
+      style={{ direction: "rtl" }}
     >
-      <div className="text-3xl font-bold text-foreground font-display tabular-nums">
+      <div
+        className="text-4xl font-bold text-secondary mb-2 font-urdu"
+        style={{ lineHeight: 1.4 }}
+      >
         {value}
       </div>
-      <div className="text-sm text-muted-foreground mt-1 font-medium">
+      <div
+        className="text-sm text-muted-foreground font-urdu"
+        style={{ lineHeight: 2 }}
+      >
         {label}
       </div>
     </motion.div>
   );
 }
 
-const STAT_DEFS = [
-  { key: "wordCount" as const, label: "Words" },
-  { key: "sentenceCount" as const, label: "Sentences" },
-  { key: "paragraphCount" as const, label: "Paragraphs" },
-  { key: "characterCount" as const, label: "Characters" },
-  { key: "characterNoSpaces" as const, label: "Chars (no spaces)" },
-  { key: "avgWordLength" as const, label: "Avg. Word Length" },
-];
-
 export default function App() {
   const [text, setText] = useState("");
+
   const stats = analyzeText(text);
 
   const handleChange = useCallback(
@@ -101,118 +95,124 @@ export default function App() {
     [],
   );
 
+  const statCards = [
+    { value: stats.wordCount, label: "الفاظ" },
+    { value: stats.sentenceCount, label: "جملے" },
+    { value: stats.paragraphCount, label: "پیرا گراف" },
+    { value: stats.characterCount, label: "حروف" },
+    { value: stats.characterNoSpaces, label: "حروف (بغیر خالی جگہ)" },
+    { value: stats.avgWordLength, label: "اوسط الفاظ کی لمبائی" },
+  ];
+
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div
+      dir="rtl"
+      lang="ur"
+      className="min-h-screen bg-background flex flex-col"
+    >
       {/* Header */}
-      <header className="bg-[hsl(210,29%,24%)] text-white py-8 px-6 text-center">
+      <header className="bg-secondary text-secondary-foreground py-8 px-6 text-center">
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
         >
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <BookOpen className="w-7 h-7 text-primary" />
-            <h1 className="text-3xl font-bold font-display tracking-tight">
-              Text Analyzer
-            </h1>
-          </div>
-          <p className="text-white/70 font-sans text-base font-light">
-            Count words, sentences, paragraphs, and more
+          <h1
+            className="text-3xl font-bold font-urdu mb-2"
+            style={{ lineHeight: 2 }}
+          >
+            متن کا تجزیہ کار
+          </h1>
+          <p
+            className="font-urdu text-secondary-foreground/80 font-light"
+            style={{ lineHeight: 2 }}
+          >
+            الفاظ، جملے، پیرا گراف اور مزید شمار
           </p>
         </motion.div>
       </header>
 
       {/* Main */}
-      <main className="flex-1 flex justify-center px-4 py-10">
-        <div className="w-full max-w-3xl">
-          {/* Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="bg-card rounded-xl shadow-md border border-border overflow-hidden"
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-8">
+        {/* Textarea */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mb-6"
+        >
+          <label
+            htmlFor="textInput"
+            className="block font-urdu font-semibold text-secondary mb-2"
+            style={{ lineHeight: 2, direction: "rtl" }}
           >
-            {/* Textarea section */}
-            <div className="p-6 pb-4">
-              <label
-                htmlFor="text-input"
-                className="block text-sm font-semibold text-foreground mb-2"
-              >
-                <AlignLeft className="inline w-4 h-4 mr-1.5 text-muted-foreground" />
-                Enter your text below:
-              </label>
-              <Textarea
-                id="text-input"
-                data-ocid="analyzer.textarea"
-                value={text}
-                onChange={handleChange}
-                placeholder="Start typing or paste your text here…"
-                className="min-h-[200px] resize-y text-base focus-visible:ring-2 focus-visible:ring-primary border-2 border-border transition-shadow"
-              />
-            </div>
+            ذیل میں اپنا متن درج کریں:
+          </label>
+          <textarea
+            id="textInput"
+            data-ocid="text.input"
+            value={text}
+            onChange={handleChange}
+            dir="rtl"
+            placeholder="ٹائپ کرنا شروع کریں یا اپنا متن یہاں پیسٹ کریں..."
+            className="w-full min-h-52 p-4 rounded-lg border-2 border-border bg-card text-foreground font-urdu resize-y transition-all duration-200 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 placeholder:text-muted-foreground"
+            style={{ fontSize: "1.2rem", lineHeight: 2, direction: "rtl" }}
+          />
+        </motion.div>
 
-            {/* Stat cards grid */}
-            <div className="px-6 pb-5">
-              <div
-                className="grid gap-3"
-                style={{
-                  gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-                }}
-              >
-                {STAT_DEFS.map(({ key, label }, i) => (
-                  <StatCard
-                    key={key}
-                    value={stats[key]}
-                    label={label}
-                    delay={i * 0.04}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Reading time banner */}
-            <AnimatePresence>
-              {stats.wordCount > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="mx-6 mb-6 overflow-hidden"
-                  data-ocid="analyzer.reading_time.panel"
-                >
-                  <div className="bg-amber-50 border-l-4 border-amber-400 rounded-md px-4 py-3 flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                    <p className="text-sm text-amber-800 font-medium">
-                      Estimated reading time:{" "}
-                      <strong className="text-amber-700">
-                        {stats.readingTime} minute
-                        {stats.readingTime !== 1 ? "s" : ""}
-                      </strong>
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
+        {/* Stats Grid */}
+        <div
+          className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6"
+          data-ocid="stats.section"
+        >
+          {statCards.map((card, i) => (
+            <StatCard
+              key={card.label}
+              value={card.value}
+              label={card.label}
+              delay={0.1 + i * 0.06}
+            />
+          ))}
         </div>
+
+        {/* Reading Time Banner */}
+        <AnimatePresence>
+          {stats.readingTime > 0 && (
+            <motion.div
+              key="reading-time"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3 }}
+              data-ocid="reading_time.section"
+              className="bg-accent text-accent-foreground border-r-4 border-warning rounded-lg px-5 py-4 font-urdu overflow-hidden"
+              style={{ direction: "rtl", lineHeight: 2 }}
+            >
+              متوقع پڑھنے کا وقت:{" "}
+              <strong className="text-warning">{stats.readingTime} منٹ</strong>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
 
       {/* Footer */}
-      <footer className="bg-muted border-t border-border py-5 px-4 text-center">
-        <p className="text-xs text-muted-foreground">
-          All analysis happens locally in your browser — no data is collected or
-          stored
+      <footer className="bg-muted border-t border-border py-4 px-6 text-center">
+        <p
+          className="font-urdu text-sm text-muted-foreground mb-1"
+          style={{ direction: "rtl", lineHeight: 2 }}
+        >
+          تمام تجزیہ آپ کے براؤزر میں مقامی طور پر ہوتا ہے - کوئی ڈیٹا جمع یا
+          ذخیرہ نہیں کیا جاتا
         </p>
-        <p className="text-xs text-muted-foreground mt-1.5">
-          © {currentYear}. Built with ♥ using{" "}
+        <p className="text-xs text-muted-foreground/70 mt-1">
+          &copy; {currentYear}. Built with ❤️ using{" "}
           <a
             href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-foreground transition-colors"
+            className="underline hover:text-primary transition-colors"
           >
             caffeine.ai
           </a>
