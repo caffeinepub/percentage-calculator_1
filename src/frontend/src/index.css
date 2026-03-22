@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* Purple gradient bg palette */
+    --bg-top: 0.18 0.085 290;
+    --bg-mid: 0.27 0.12 285;
+    --bg-bottom: 0.72 0.08 285;
+
+    /* Primary blue #4361EE */
+    --primary: 0.48 0.195 265;
+    --primary-foreground: 0.985 0 0;
+    --primary-hover: 0.42 0.18 265;
+
+    --background: 0.18 0.085 290;
+    --foreground: 0.97 0.01 285;
+    --card: 1 0 0;
+    --card-foreground: 0.145 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0 0;
+    --secondary: 0.97 0 0;
+    --secondary-foreground: 0.205 0 0;
+    --muted: 0.97 0 0;
+    --muted-foreground: 0.556 0 0;
+    --accent: 0.97 0 0;
+    --accent-foreground: 0.205 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.922 0 0;
+    --input: 0.922 0 0;
+    --ring: 0.48 0.195 265;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.48 0.195 265;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+
+    /* Glass tokens */
+    --glass-bg: rgba(255, 255, 255, 0.22);
+    --glass-border: rgba(255, 255, 255, 0.28);
+    --glass-shadow: 0 8px 40px rgba(67, 30, 120, 0.45);
+
+    /* History dark section */
+    --history-bg: #0f1020;
+    --history-bg2: #1a1830;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    background: linear-gradient(
+      160deg,
+      #2b1b55 0%,
+      #3b2470 30%,
+      #4a2b84 60%,
+      #7b5aad 85%,
+      #c6a8ff 100%
+    );
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 60px rgba(100, 50, 200, 0.6), 0 0 0 1px
+      rgba(255, 255, 255, 0.3);
+    transform: translateY(-4px);
+  }
+
+  .btn-primary {
+    background: #4361ee;
+    color: white;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    background: #3651d6;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(67, 97, 238, 0.5);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .fade-in-up-delay-1 {
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+
+  .fade-in-up-delay-2 {
+    animation: fadeInUp 0.6s 0.2s ease both;
+  }
+
+  .fade-in-up-delay-3 {
+    animation: fadeInUp 0.6s 0.3s ease both;
+  }
+
+  .fade-in-up-delay-4 {
+    animation: fadeInUp 0.6s 0.4s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .input-segment {
+    background: #f2f3f7;
+    border: 1px solid rgba(200, 200, 220, 0.6);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .input-segment:focus {
+    outline: none;
+    border-color: #4361ee;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+  }
+}
