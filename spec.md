@@ -1,26 +1,23 @@
-# Length Converter
+# Text Analyzer
 
 ## Current State
-Existing project is a Percentage Calculator app.
+Project currently hosts Humanize.ai (Version 6).
 
 ## Requested Changes (Diff)
 
 ### Add
-- Length converter tool with 8 units: meters, kilometers, centimeters, millimeters, feet, inches, yards, miles
-- Real-time conversion as user types
-- Conversion history (stored in localStorage, max 20 items)
-- Clear history button
-- Error validation with shake animation
-- Result display with fade-in animation
-- Header with logo and nav links
-- Footer with copyright and links
+- Text Analyzer tool: real-time word, sentence, paragraph, character, chars-no-spaces, and avg word length counters
+- Estimated reading time display (shown when word count > 0)
+- Responsive stat cards grid
 
 ### Modify
-- Replace entire app with the Length Converter
+- Replace current app with the Text Analyzer
 
 ### Remove
-- Percentage Calculator functionality
+- Humanize.ai frontend
 
 ## Implementation Plan
-1. Update frontend to match the Length Converter design: blue gradient theme, card layout, form with number input + two unit selects, convert button, result display, history section
-2. All logic is frontend-only (no backend needed beyond existing scaffold)
+1. Build Text Analyzer React component with textarea and 6 stat cards
+2. All analysis runs client-side on every input/paste event
+3. Reading time banner shown conditionally
+4. Clean, accessible UI matching the provided design (white card, dark header, blue accent)
